@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Registro de Nomes</title>
+  <style>
+    body{font-family:Inter,Segoe UI,Arial;margin:24px;background:#0f172a;color:#e6eef8}
+    pre{background:#020617;padding:14px;border-radius:8px;overflow:auto;white-space:pre-wrap}
+    header{font-size:18px;margin-bottom:12px}
+    .ok{color:#6ee7b7}
+    .warn{color:#fbbf24}
+    .section{margin-top:18px}
+  </style>
+</head>
+<body>
+  <header>🧠 <strong>SISTEMA DE REGISTRO DE NOMES v1.0</strong></header>
+
+  <div id="saida">
+    <pre id="log">⏳ Aguardando execução... (Abra o Console para ver logs detalhados)</pre>
+  </div>
+
+  <script>
+const nomes = [];
+function append(text){ 
+  const p = document.getElementById('log');
+  p.textContent += '\n' + text;
+  console.log(text);
+}
+
+append('=== Iniciando coleta de nomes ===');
+
+while (true) {
+  const entrada = prompt("Digite um nome (ou 'sair' para encerrar):");
+  if (entrada === null) { append('✖️ Usuário cancelou (Esc/Cancelar).'); break; }
+  if (!entrada || entrada.trim() === "") { append('⚠️ Entrada vazia!'); continue; }
+  if (entrada.toLowerCase() === "sair") { append('🔚 Encerrando coleta de dados...'); break; }
+  nomes.push(entrada.trim());
+  append(`✔️ Nome '${entrada.trim()}' registrado.`);
+}
+
+if (nomes.length === 0) {
+  append('⚠️ Nenhum nome foi registrado.');
+} else {
+  append('\n📌 LISTA DE NOMES COM ÍNDICES (for)');
+  for (let i = 0; i < nomes.length; i++) {
+    append(`#${i + 1} ➜ ${nomes[i]}`);
+  }
+
+  append('\n👋 MENSAGENS PERSONALIZADAS (for...of)');
+  for (const nome of nomes) {
+    append(`✨ Bem-vindo(a), ${nome}!`);
+  }
+
+  append('\n✔️ Processo finalizado com sucesso!');
+}
+  </script>
+</body>
+</html>
